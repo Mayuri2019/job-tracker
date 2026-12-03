@@ -55,6 +55,9 @@ Status legend: `[x]` done & verified · `[~]` implemented, not yet verified · `
 - [ ] Supabase mode end-to-end (tables not yet created in the Supabase project)
 - [ ] Local review by user (dev server running at http://localhost:3000)
 - [x] Vercel deployment — https://job-tracker-gray-eight.vercel.app (login 200, signed-out redirect, Groq AI configured, API 401 when signed out, local-DB endpoints disabled)
-- [ ] Supabase schema applied (needed for data on the deployed site)
+- [x] Supabase schema applied; email confirmation disabled
+- [x] Live per-user isolation verified: user B cannot read/update/delete/spoof user A's rows (0 rows / 403); A's resume not downloadable by B or via public URL; bucket private
+- [x] Live Playwright suite passes on https://job-tracker-gray-eight.vercel.app (3/3 incl. full signed-in flow)
+- [x] Live AI (Groq gpt-oss-120b): Senior SDET plan in 12 s — Java/Selenium/Playwright/REST Assured High, Jenkins Medium; AI follow-up draft OK
 - [x] GitHub repo https://github.com/Mayuri2019/job-tracker (pushed, no secrets committed)
 - [x] README with setup instructions
