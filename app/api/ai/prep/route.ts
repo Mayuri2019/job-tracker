@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { aiConfigured, generateStructured, resumeBlock } from "@/lib/ai";
+import { aiConfigured, aiReadsPdf, generateStructured, resumeBlock } from "@/lib/ai";
 import { generateManualPrep } from "@/lib/prep/manual";
 import { PrepContentSchema, type PrepContent } from "@/lib/prep/schema";
 import { jsonError, loadApplication, loadResume, requireUser } from "@/lib/server-helpers";
@@ -50,9 +50,13 @@ export async function POST(req: Request) {
     if (body.mode === "ai") {
       if (!aiConfigured()) return jsonError("AI is not configured (add OPENAI_API_KEY or ANTHROPIC_API_KEY). Use manual mode.", 400);
       const blocks: Parameters<typeof generateStructured>[0]["content"] = [];
+      let resumeReadable = Boolean(resume?.resume.resume_text);
       if (resume?.bytes) {
         const b = resumeBlock(resume.bytes, resume.resume.mime_type, resume.resume.name);
-        if (b) blocks.push(b);
+        if (b && (b.type === "text" ? !resume.resume.resume_text : aiReadsPdf())) {
+          blocks.push(b);
+          resumeReadable = true;
+        }
       }
       blocks.push({
         type: "text",
@@ -67,6 +71,9 @@ export async function POST(req: Request) {
           `Job description:\n${app.job_description || "(not provided — infer from role title)"}`,
           resume?.resume.resume_text ? `Candidate resume text / skills:\n${resume.resume.resume_text}` : "",
           !resume ? "No resume attached — infer experience level from the role and flag likely gaps." : "",
+          resume && !resumeReadable
+            ? "A resume is attached but its content is not available. Do NOT mark any topic as a skill gap and leave skillGaps empty."
+            : "",
           verifiedQuestions.length
             ? `Questions the candidate was actually asked in earlier rounds (avoid duplicating, build on them):\n- ${verifiedQuestions.join("\n- ")}`
             : "",

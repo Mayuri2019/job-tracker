@@ -45,6 +45,12 @@ export function aiProvider() {
   return provider();
 }
 
+/** Whether the configured model can read PDF files directly (Groq/Ollama models are text-only). */
+export function aiReadsPdf() {
+  const p = provider();
+  return p === "anthropic" || p === "openai";
+}
+
 /** Provider-neutral input parts. */
 export type AIPart = { type: "text"; text: string } | { type: "pdf"; name: string; base64: string };
 

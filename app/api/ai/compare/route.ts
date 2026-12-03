@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
-import { aiConfigured, generateStructured, resumeBlock } from "@/lib/ai";
+import { aiConfigured, aiReadsPdf, generateStructured, resumeBlock } from "@/lib/ai";
 import { KNOWLEDGE } from "@/lib/prep/knowledge";
 import { jsonError, loadApplication, loadResume, requireUser } from "@/lib/server-helpers";
 
@@ -35,9 +35,16 @@ export async function POST(req: Request) {
     if (body.mode === "ai" && aiConfigured()) {
       const blocks: Parameters<typeof generateStructured>[0]["content"] = [];
       const b = r.bytes ? resumeBlock(r.bytes, r.resume.mime_type, r.resume.name) : null;
-      if (b) blocks.push(b);
+      // PDFs only help models that can read them; pasted text is preferred over a duplicate .txt file.
+      if (b && (b.type === "text" ? !r.resume.resume_text : aiReadsPdf())) blocks.push(b);
       if (r.resume.resume_text) blocks.push({ type: "text", text: `Resume text:\n${r.resume.resume_text}` });
-      if (!blocks.length) return jsonError("This resume can't be read (only PDF/TXT supported). Paste its text on the Resumes page.");
+      if (!blocks.length) {
+        return jsonError(
+          b?.type === "pdf"
+            ? "The current AI model can't read PDF files. On the Resumes page, click \"Add resume text\" and paste your resume text, then compare again."
+            : "This resume can't be read (only PDF/TXT supported). Paste its text on the Resumes page.",
+        );
+      }
       blocks.push({
         type: "text",
         text: `Compare the resume above with this job.\nCompany: ${app.company}\nRole: ${app.job_title}\nJob description:\n${app.job_description || "(none — use role title)"}\n\nmatchScore is 0-100. suggestions are concrete resume edits that are truthful to the candidate's experience.`,
