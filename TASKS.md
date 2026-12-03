@@ -59,5 +59,7 @@ Status legend: `[x]` done & verified · `[~]` implemented, not yet verified · `
 - [x] Live per-user isolation verified: user B cannot read/update/delete/spoof user A's rows (0 rows / 403); A's resume not downloadable by B or via public URL; bucket private
 - [x] Live Playwright suite passes on https://job-tracker-gray-eight.vercel.app (3/3 incl. full signed-in flow)
 - [x] Live AI (Groq gpt-oss-120b): Senior SDET plan in 12 s — Java/Selenium/Playwright/REST Assured High, Jenkins Medium; AI follow-up draft OK
+- [x] Live feature sweep (15/15 pass, no browser errors): resume upload/download/preview, application with resume, interview round, .ics, manual prep + skill gaps, email templates, AI resume compare, search + CSV, Kanban move saved to DB, calendar, stage add/rename/delete, question bank, delete cascades (rounds/plans/topics), resume delete removes stored file
+- [x] Fixed: PDF resume + text-only AI (Groq) gave a meaningless comparison → now asks to paste resume text; prep plans no longer invent skill gaps from unreadable PDFs (verified live)
 - [x] GitHub repo https://github.com/Mayuri2019/job-tracker (pushed, no secrets committed)
 - [x] README with setup instructions
