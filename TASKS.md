@@ -54,5 +54,7 @@ Status legend: `[x]` done & verified · `[~]` implemented, not yet verified · `
 - [x] Verified local file storage: owner can upload/download/delete; other user 403; signed out 401
 - [ ] Supabase mode end-to-end (tables not yet created in the Supabase project)
 - [ ] Local review by user (dev server running at http://localhost:3000)
-- [ ] Vercel deployment + public URL verified
+- [x] Vercel deployment — https://job-tracker-gray-eight.vercel.app (login 200, signed-out redirect, Groq AI configured, API 401 when signed out, local-DB endpoints disabled)
+- [ ] Supabase schema applied (needed for data on the deployed site)
+- [ ] GitHub repo https://github.com/Mayuri2019/job-tracker (repo must be created first)
 - [x] README with setup instructions
