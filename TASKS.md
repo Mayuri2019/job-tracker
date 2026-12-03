@@ -56,5 +56,5 @@ Status legend: `[x]` done & verified · `[~]` implemented, not yet verified · `
 - [ ] Local review by user (dev server running at http://localhost:3000)
 - [x] Vercel deployment — https://job-tracker-gray-eight.vercel.app (login 200, signed-out redirect, Groq AI configured, API 401 when signed out, local-DB endpoints disabled)
 - [ ] Supabase schema applied (needed for data on the deployed site)
-- [ ] GitHub repo https://github.com/Mayuri2019/job-tracker (repo must be created first)
+- [x] GitHub repo https://github.com/Mayuri2019/job-tracker (pushed, no secrets committed)
 - [x] README with setup instructions
